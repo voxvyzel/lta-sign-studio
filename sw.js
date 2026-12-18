@@ -1,5 +1,5 @@
 // LTA Sign Studio, offline copy: the app from the newest visit, the map and signs from your pack
-const SHELL='lta-app-82ab64e2',FILES=['./','manifest.webmanifest','icon-180.png','icon-512.png'];
+const SHELL='lta-app-599ba0cb',FILES=['./','manifest.webmanifest','icon-180.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('lta-app-')&&n!==SHELL).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 const saved=async k=>(await caches.open(SHELL)).match(k,{ignoreSearch:true});
